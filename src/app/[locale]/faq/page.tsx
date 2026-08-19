@@ -32,10 +32,10 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
         description={t.faq.description}
       />
 
-      <section className="py-24 mesh-bg">
-        <div className="max-w-3xl mx-auto px-6">
+      <section className="py-16 md:py-24 mesh-bg">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <FaqAccordion t={t} />
-          <div className="glass text-center mt-10" style={{ borderRadius: 20, padding: 28 }}>
+          <div className="glass text-center mt-10" style={{ borderRadius: 20, padding: 20 }}>
             <p style={{ fontFamily: "var(--font-body)", fontSize: 15, color: "rgba(255,255,255,0.5)", marginBottom: 16 }}>
               {t.faq.stillHelp}
             </p>

@@ -13,7 +13,7 @@ export function ContactForm({ t }: { t: Messages }) {
 
   if (submitted) {
     return (
-      <div className="glass fade-swap" style={{ borderRadius: 24, padding: 32, textAlign: "center" }}>
+      <div className="glass fade-swap p-6 sm:p-8" style={{ borderRadius: 24, textAlign: "center" }}>
         <div
           style={{
             width: 56,
@@ -42,7 +42,7 @@ export function ContactForm({ t }: { t: Messages }) {
   }
 
   return (
-    <form className="glass" onSubmit={handleSubmit} style={{ borderRadius: 24, padding: 28 }}>
+    <form className="glass p-5 sm:p-7" onSubmit={handleSubmit} style={{ borderRadius: 24 }}>
       <div className="grid sm:grid-cols-2 gap-4 mb-4">
         <label className="flex flex-col gap-2">
           <span style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "rgba(255,255,255,0.6)" }}>

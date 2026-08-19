@@ -40,14 +40,14 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         description={t.contact.description}
       />
 
-      <section className="py-24 mesh-bg">
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
+      <section className="py-16 md:py-24 mesh-bg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           <div>
             <h2
               style={{
                 fontFamily: "var(--font-display)",
                 fontWeight: 800,
-                fontSize: 32,
+                fontSize: "clamp(24px, 6vw, 32px)",
                 color: "#fff",
                 marginBottom: 12,
               }}
@@ -76,7 +76,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 className="glass card-hover"
                 style={{
                   borderRadius: 20,
-                  padding: 22,
+                  padding: 18,
                   display: "flex",
                   gap: 16,
                   alignItems: "center",
@@ -110,7 +110,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                   >
                     {item.title}
                   </div>
-                  <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 16, color: "#fff" }}>
+                  <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 16, color: "#fff", overflowWrap: "anywhere" }}>
                     {item.value}
                   </div>
                 </div>

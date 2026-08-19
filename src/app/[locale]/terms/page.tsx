@@ -29,10 +29,10 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
         }
         description={t.terms.description}
       />
-      <section className="py-24" style={{ background: "#050c1a" }}>
-        <div className="max-w-3xl mx-auto px-6 flex flex-col gap-6">
+      <section className="py-16 md:py-24" style={{ background: "#050c1a" }}>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 flex flex-col gap-6">
           {t.terms.sections.map((section) => (
-            <article key={section.title} className="glass" style={{ borderRadius: 20, padding: 28 }}>
+            <article key={section.title} className="glass p-5 sm:p-7" style={{ borderRadius: 20 }}>
               <h2
                 style={{
                   fontFamily: "var(--font-display)",

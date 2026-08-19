@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import { Plus_Jakarta_Sans, Noto_Sans, Noto_Sans_Arabic } from "next/font/google";
@@ -23,6 +23,13 @@ const notoArabic = Noto_Sans_Arabic({
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#050c1a",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const headerList = await headers();

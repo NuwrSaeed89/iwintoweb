@@ -4,7 +4,7 @@ import type { Messages } from "@/i18n/dictionaries";
 export function Stats({ t }: { t: Messages }) {
   return (
     <section
-      className="py-24 relative overflow-hidden"
+      className="py-16 md:py-24 relative overflow-hidden"
       style={{ background: "linear-gradient(135deg, #0088FF 0%, #2563EB 40%, #3F37C9 100%)" }}
     >
       <div
@@ -14,8 +14,8 @@ export function Stats({ t }: { t: Messages }) {
           backgroundSize: "32px 32px",
         }}
       />
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {t.stats.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 90} className="text-center">
               <div

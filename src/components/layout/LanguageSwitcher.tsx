@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n/config";
 import { switchLocalePath } from "@/i18n/config";
+import { applyDocumentLocale } from "@/components/layout/LocaleDirection";
 
 export function LanguageSwitcher({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname() || "/";
@@ -15,6 +16,7 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
         href={switchLocalePath(pathname, "en")}
         className={`lang-switch-btn${locale === "en" ? " is-active" : ""}`}
         aria-current={locale === "en" ? "true" : undefined}
+        onClick={() => applyDocumentLocale("en")}
       >
         EN
       </Link>
@@ -22,6 +24,7 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
         href={switchLocalePath(pathname, "ar")}
         className={`lang-switch-btn${locale === "ar" ? " is-active" : ""}`}
         aria-current={locale === "ar" ? "true" : undefined}
+        onClick={() => applyDocumentLocale("ar")}
       >
         عربي
       </Link>

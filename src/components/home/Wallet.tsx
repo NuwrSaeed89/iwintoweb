@@ -14,7 +14,7 @@ const walletColors = ["#0088FF", "#10B981", "#4895EF", "#CDAA63"];
 
 export function Wallet({ t }: { t: Messages }) {
   return (
-    <section id="wallet" className="py-32 relative overflow-hidden mesh-bg">
+    <section id="wallet" className="py-16 md:py-24 lg:py-32 relative overflow-hidden mesh-bg">
       <div
         className="orb animate-orb"
         style={{
@@ -27,16 +27,16 @@ export function Wallet({ t }: { t: Messages }) {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
           <Reveal variant="left" className="relative order-2 lg:order-1">
             <div className="relative mx-auto" style={{ maxWidth: 400 }}>
               <div
                 style={{
                   position: "absolute",
                   top: 24,
-                  left: 16,
-                  right: -16,
+                  left: 8,
+                  right: 8,
                   height: 220,
                   borderRadius: 24,
                   background: "linear-gradient(135deg, #3F37C9, #2563EB)",
@@ -233,7 +233,7 @@ export function Wallet({ t }: { t: Messages }) {
               {t.wallet.description}
             </p>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {t.wallet.items.map((feature, index) => {
                 const color = walletColors[index];
                 return (

@@ -9,7 +9,7 @@ type PageHeroProps = {
 export function PageHero({ badge, title, description }: PageHeroProps) {
   return (
     <section
-      className="relative overflow-hidden pt-32 pb-20"
+      className="relative overflow-hidden pt-24 pb-12 md:pt-32 md:pb-20"
       style={{
         background: "linear-gradient(160deg, #050c1a 0%, #0B1220 40%, #0f1d35 70%, #050c1a 100%)",
       }}
@@ -29,7 +29,7 @@ export function PageHero({ badge, title, description }: PageHeroProps) {
           filter: "blur(100px)",
         }}
       />
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
         <div
           className="glass-blue inline-flex items-center gap-2 rounded-full px-4 py-2 mb-6 hero-enter delay-1"
           style={{ fontSize: 13, fontFamily: "var(--font-body)", color: "#4895EF" }}
@@ -41,7 +41,7 @@ export function PageHero({ badge, title, description }: PageHeroProps) {
           style={{
             fontFamily: "var(--font-display)",
             fontWeight: 800,
-            fontSize: "clamp(36px, 5vw, 60px)",
+            fontSize: "clamp(28px, 8vw, 60px)",
             color: "#fff",
             lineHeight: 1.1,
             letterSpacing: "-0.02em",
@@ -54,7 +54,7 @@ export function PageHero({ badge, title, description }: PageHeroProps) {
           className="hero-enter delay-3"
           style={{
             color: "rgba(255,255,255,0.5)",
-            fontSize: 18,
+            fontSize: "clamp(15px, 2.4vw, 18px)",
             lineHeight: 1.7,
             maxWidth: 640,
             margin: "0 auto",

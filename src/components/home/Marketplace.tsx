@@ -7,7 +7,7 @@ const highlightColors = ["#0088FF", "#10B981", "#4895EF", "#CDAA63"];
 
 export function Marketplace({ t }: { t: Messages }) {
   return (
-    <section id="marketplace" className="py-32 relative overflow-hidden" style={{ background: "#050c1a" }}>
+    <section id="marketplace" className="py-16 md:py-24 lg:py-32 relative overflow-hidden" style={{ background: "#050c1a" }}>
       <div
         className="orb animate-orb"
         style={{
@@ -20,8 +20,8 @@ export function Marketplace({ t }: { t: Messages }) {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
           <Reveal variant="left">
             <div
               className="glass-blue inline-flex items-center gap-2 rounded-full px-4 py-2 mb-6"
@@ -106,8 +106,8 @@ export function Marketplace({ t }: { t: Messages }) {
 
           <Reveal variant="right" delay={120}>
             <div className="relative">
-            <div className="glass" style={{ borderRadius: 24, padding: 24, border: "1px solid rgba(0,136,255,0.15)" }}>
-              <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 20 }}>
+            <div className="glass p-4 sm:p-6" style={{ borderRadius: 24, border: "1px solid rgba(0,136,255,0.15)" }}>
+              <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 20, flexWrap: "wrap" }}>
                 <div
                   style={{
                     width: 48,
@@ -121,7 +121,7 @@ export function Marketplace({ t }: { t: Messages }) {
                 >
                   <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 18, color: "#fff" }}>T</span>
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 16, color: "#fff" }}>
                     {t.marketplace.storeName}
                   </div>
@@ -212,7 +212,7 @@ export function Marketplace({ t }: { t: Messages }) {
                     AED 84,200
                   </div>
                 </div>
-                <div style={{ textAlign: "right" }}>
+                <div style={{ textAlign: "end" }}>
                   <div style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-body)" }}>
                     {t.marketplace.growth}
                   </div>

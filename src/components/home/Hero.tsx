@@ -6,7 +6,7 @@ import type { Messages } from "@/i18n/dictionaries";
 export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
   return (
     <section
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="relative min-h-0 lg:min-h-screen flex items-center overflow-hidden"
       id="hero"
       style={{
         background: "linear-gradient(160deg, #050c1a 0%, #0B1220 40%, #0f1d35 70%, #050c1a 100%)",
@@ -48,8 +48,8 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-16 w-full">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-16 lg:pb-16 w-full">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
             <div
               className="inline-flex items-center gap-2 glass-blue rounded-full px-4 py-2 mb-8 hero-enter delay-1"
@@ -64,7 +64,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
               style={{
                 fontFamily: "var(--font-display)",
                 fontWeight: 800,
-                fontSize: "clamp(40px, 6vw, 72px)",
+                fontSize: "clamp(32px, 8vw, 72px)",
                 lineHeight: 1.08,
                 letterSpacing: "-0.02em",
                 marginBottom: 24,
@@ -81,7 +81,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
               className="hero-enter delay-3"
               style={{
                 color: "rgba(255,255,255,0.55)",
-                fontSize: 18,
+                fontSize: "clamp(15px, 2.4vw, 18px)",
                 lineHeight: 1.7,
                 maxWidth: 480,
                 marginBottom: 40,
@@ -91,10 +91,10 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
               {t.hero.description}
             </p>
 
-            <div className="flex flex-wrap gap-4 mb-12 hero-enter delay-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mb-10 sm:mb-12 hero-enter delay-4">
               <SmoothLink
                 href={pathFor(locale, "/contact")}
-                className="btn-primary"
+                className="btn-primary text-center"
                 style={{
                   color: "#fff",
                   fontSize: 16,
@@ -108,7 +108,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
               </SmoothLink>
               <SmoothLink
                 href={pathFor(locale, "/#features")}
-                className="btn-ghost"
+                className="btn-ghost text-center"
                 style={{
                   color: "#fff",
                   fontSize: 16,
@@ -122,7 +122,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
               </SmoothLink>
             </div>
 
-            <div className="flex gap-8 hero-enter delay-5">
+            <div className="flex flex-wrap gap-x-6 gap-y-4 mb-10 lg:mb-0 hero-enter delay-5">
               {t.hero.stats.map((stat) => (
                 <div key={stat.label}>
                   <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 22, color: "#fff" }}>
@@ -143,7 +143,8 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
             </div>
           </div>
 
-          <div className="relative justify-center items-center hidden lg:flex hero-enter-scale delay-4">
+          <div className="relative flex justify-center items-center mt-2 lg:mt-0 hero-enter-scale delay-4">
+            <div className="hero-phone-scale">
             <div className="animate-float hero-phone-stage">
               <div
                 dir={locale === "ar" ? "rtl" : "ltr"}
@@ -296,7 +297,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
               </div>
 
               <div
-                className="glass-blue animate-float hero-float-sales"
+                className="animate-float hero-float-sales"
                 dir={locale === "ar" ? "rtl" : "ltr"}
                 style={{
                   borderRadius: 16,
@@ -317,14 +318,13 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
               </div>
 
               <div
-                className="glass animate-float hero-float-coins"
+                className="animate-float hero-float-coins"
                 dir={locale === "ar" ? "rtl" : "ltr"}
                 style={{
                   borderRadius: 16,
                   padding: "12px 16px",
                   animationDelay: "1.4s",
                   minWidth: 140,
-                  border: "1px solid rgba(205,170,99,0.3)",
                 }}
               >
                 <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", fontFamily: "var(--font-body)" }}>
@@ -341,10 +341,11 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
                 </div>
               </div>
             </div>
+            </div>
           </div>
         </div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-scroll-hint">
+        <div className="hidden lg:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 animate-scroll-hint">
           <span style={{ fontSize: 12, fontFamily: "var(--font-body)", color: "#fff" }}>{t.hero.scroll}</span>
           <div style={{ width: 1, height: 40, background: "linear-gradient(to bottom, rgba(255,255,255,0.4), transparent)" }} />
         </div>

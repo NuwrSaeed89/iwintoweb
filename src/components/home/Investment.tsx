@@ -14,12 +14,12 @@ export function Investment({ showIntro = true, t }: InvestmentProps) {
   const cards = active === "regular" ? t.invest.regularCards : t.invest.partnerCards;
 
   return (
-    <section id="invest" className="py-32 mesh-bg relative overflow-hidden">
+    <section id="invest" className="py-16 md:py-24 lg:py-32 mesh-bg relative overflow-hidden">
       <div
         className="orb animate-orb"
         style={{ width: 400, height: 400, background: "rgba(0,136,255,0.12)", top: 0, right: 0, filter: "blur(100px)" }}
       />
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {showIntro && (
           <Reveal className="text-center mb-16">
             <div
@@ -32,7 +32,7 @@ export function Investment({ showIntro = true, t }: InvestmentProps) {
               style={{
                 fontFamily: "var(--font-display)",
                 fontWeight: 800,
-                fontSize: "clamp(32px, 4vw, 54px)",
+                fontSize: "clamp(28px, 8vw, 54px)",
                 color: "#fff",
                 lineHeight: 1.12,
                 letterSpacing: "-0.02em",
@@ -59,16 +59,17 @@ export function Investment({ showIntro = true, t }: InvestmentProps) {
         )}
 
         <div className="flex justify-center mb-10">
-          <div className="glass" style={{ display: "inline-flex", borderRadius: 14, padding: 5 }}>
+          <div className="glass flex flex-col sm:inline-flex w-full sm:w-auto max-w-md sm:max-w-none" style={{ borderRadius: 14, padding: 5 }}>
             {(["regular", "partner"] as const).map((type) => (
               <button
                 key={type}
                 onClick={() => setActive(type)}
+                className="w-full sm:w-auto"
                 style={{
                   fontFamily: "var(--font-display)",
                   fontWeight: 600,
                   fontSize: 14,
-                  padding: "10px 28px",
+                  padding: "10px 18px",
                   borderRadius: 10,
                   border: "none",
                   cursor: "pointer",
@@ -83,14 +84,14 @@ export function Investment({ showIntro = true, t }: InvestmentProps) {
           </div>
         </div>
 
-        <div key={active} className="grid md:grid-cols-3 gap-6 fade-swap">
+        <div key={active} className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 fade-swap">
           {cards.map((card) => (
             <div
               key={card.tier}
               className="card-hover"
               style={{
                 borderRadius: 24,
-                padding: 32,
+                  padding: 24,
                 background: card.highlight
                   ? "linear-gradient(160deg, rgba(0,136,255,0.2), rgba(63,55,201,0.2))"
                   : "rgba(255,255,255,0.03)",

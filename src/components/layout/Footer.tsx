@@ -9,9 +9,9 @@ import type { Messages } from "@/i18n/dictionaries";
 export function Footer({ locale, t }: { locale: Locale; t: Messages }) {
   return (
     <footer style={{ background: "#050c1a", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
-          <div className="lg:col-span-1">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-12 mb-12 md:mb-16">
+          <div className="col-span-2 lg:col-span-1">
             <div className="mb-5">
               <Logo size="md" locale={locale} />
             </div>

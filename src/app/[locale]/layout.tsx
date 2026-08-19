@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { LocaleDirection } from "@/components/layout/LocaleDirection";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -24,6 +25,7 @@ export default async function LocaleLayout({
 
   return (
     <>
+      <LocaleDirection />
       <Navbar locale={locale} t={t} />
       <main>
         <PageTransition>{children}</PageTransition>

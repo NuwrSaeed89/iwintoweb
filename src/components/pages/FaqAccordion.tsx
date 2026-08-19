@@ -24,14 +24,14 @@ export function FaqAccordion({ t }: { t: Messages }) {
                   justifyContent: "space-between",
                   alignItems: "center",
                   gap: 16,
-                  padding: "18px 20px",
+                  padding: "16px 16px",
                   background: "none",
                   border: "none",
                   cursor: "pointer",
                   textAlign: "start",
                 }}
               >
-                <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 16, color: "#fff" }}>
+                <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 16, color: "#fff", overflowWrap: "anywhere" }}>
                   {item.q}
                 </span>
                 <Icon

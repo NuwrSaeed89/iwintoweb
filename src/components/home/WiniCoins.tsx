@@ -3,7 +3,7 @@ import type { Messages } from "@/i18n/dictionaries";
 
 export function WiniCoins({ t }: { t: Messages }) {
   return (
-    <section id="winicoins" className="py-32 relative overflow-hidden" style={{ background: "#050c1a" }}>
+    <section id="winicoins" className="py-16 md:py-24 lg:py-32 relative overflow-hidden" style={{ background: "#050c1a" }}>
       <div
         className="orb animate-orb"
         style={{
@@ -17,7 +17,7 @@ export function WiniCoins({ t }: { t: Messages }) {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         <Reveal className="text-center mb-16">
           <div
             className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 mb-6"
@@ -35,7 +35,7 @@ export function WiniCoins({ t }: { t: Messages }) {
             style={{
               fontFamily: "var(--font-display)",
               fontWeight: 800,
-              fontSize: "clamp(32px, 4vw, 54px)",
+              fontSize: "clamp(28px, 8vw, 54px)",
               lineHeight: 1.12,
               letterSpacing: "-0.02em",
               marginBottom: 16,

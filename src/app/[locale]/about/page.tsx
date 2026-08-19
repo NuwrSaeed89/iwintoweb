@@ -33,9 +33,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         description={t.about.description}
       />
 
-      <section className="py-24 mesh-bg">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-start mb-20">
+      <section className="py-16 md:py-24 mesh-bg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start mb-12 md:mb-20">
             <Reveal variant="left">
               <div>
                 <h2
@@ -56,7 +56,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               </div>
             </Reveal>
             <Reveal variant="right" delay={100}>
-              <div className="glass" style={{ borderRadius: 24, padding: 28 }}>
+              <div className="glass" style={{ borderRadius: 24, padding: 20 }}>
                 <div
                   style={{
                     fontFamily: "var(--font-display)",

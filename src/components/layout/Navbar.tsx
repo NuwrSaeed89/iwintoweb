@@ -55,21 +55,29 @@ export function Navbar({ locale, t }: { locale: Locale; t: Messages }) {
     setMobileOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
   const pagePath = stripLocalePath(pathname);
 
   return (
     <nav
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
       style={{
-        background: scrolled ? "rgba(5, 12, 26, 0.92)" : "transparent",
-        backdropFilter: scrolled ? "blur(24px)" : "none",
-        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "none",
+        background: scrolled || mobileOpen ? "rgba(5, 12, 26, 0.92)" : "transparent",
+        backdropFilter: scrolled || mobileOpen ? "blur(24px)" : "none",
+        borderBottom: scrolled || mobileOpen ? "1px solid rgba(255,255,255,0.06)" : "none",
+        paddingTop: "env(safe-area-inset-top, 0px)",
       }}
     >
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <Logo locale={locale} />
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
           {navLinks.map((link) => {
             const hash = getHashFromHref(link.href);
             const href = pathFor(locale, link.href);
@@ -93,7 +101,7 @@ export function Navbar({ locale, t }: { locale: Locale; t: Messages }) {
           })}
         </div>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <LanguageSwitcher locale={locale} label={t.nav.language} />
           <SmoothLink
             href={pathFor(locale, "/contact")}
@@ -123,16 +131,17 @@ export function Navbar({ locale, t }: { locale: Locale; t: Messages }) {
         </div>
 
         <button
-          className="md:hidden"
+          className="lg:hidden flex items-center justify-center min-w-11 min-h-11 -me-1"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
+          aria-expanded={mobileOpen}
           style={{ color: "#fff", background: "none", border: "none", cursor: "pointer" }}
         >
           <Icon d={mobileOpen ? icons.close : icons.menu} size={22} />
         </button>
       </div>
 
-      <div className={`md:hidden glass px-6 py-4 flex flex-col gap-4 mobile-menu${mobileOpen ? " is-open" : ""}`}>
+      <div className={`lg:hidden glass px-4 sm:px-6 py-4 flex flex-col gap-4 mobile-menu${mobileOpen ? " is-open" : ""}`}>
         {navLinks.map((link) => {
           const hash = getHashFromHref(link.href);
           const href = pathFor(locale, link.href);
@@ -158,13 +167,24 @@ export function Navbar({ locale, t }: { locale: Locale; t: Messages }) {
         <LanguageSwitcher locale={locale} label={t.nav.language} />
         <SmoothLink
           href={pathFor(locale, "/contact")}
+          onClick={() => setMobileOpen(false)}
+          style={{
+            color: "rgba(255,255,255,0.8)",
+            fontSize: 15,
+            fontFamily: "var(--font-body)",
+          }}
+        >
+          {t.nav.signIn}
+        </SmoothLink>
+        <SmoothLink
+          href={pathFor(locale, "/contact")}
           className="btn-primary"
           onClick={() => setMobileOpen(false)}
           style={{
             color: "#fff",
             fontSize: 14,
             fontWeight: 600,
-            padding: "10px 20px",
+            padding: "12px 20px",
             borderRadius: 10,
             fontFamily: "var(--font-body)",
             textAlign: "center",
