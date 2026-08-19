@@ -1,14 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { defaultLocale, isLocale, locales } from "@/i18n/config";
-
-function detectLocale(request: NextRequest) {
-  const cookie = request.cookies.get("locale")?.value;
-  if (cookie && isLocale(cookie)) return cookie;
-
-  const accept = request.headers.get("accept-language")?.toLowerCase() ?? "";
-  if (accept.includes("ar")) return "ar";
-  return defaultLocale;
-}
+import { defaultLocale, locales } from "@/i18n/config";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -25,9 +16,8 @@ export function middleware(request: NextRequest) {
     return response;
   }
 
-  const locale = detectLocale(request);
   const url = request.nextUrl.clone();
-  url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+  url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(url);
 }
 
